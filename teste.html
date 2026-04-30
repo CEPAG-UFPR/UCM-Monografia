@@ -1,0 +1,161 @@
+<!-- EXEMPLO DE TESTE PARA INDEX.HTML -->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Teste - Monografia UFPR</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { padding: 20px; background-color: #f5f5f5; }
+        .card { margin-bottom: 20px; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Testes - Monografia da Rede Topográfica UFPR</h1>
+        <p>Clique em um dos links abaixo para testar a página de monografia com dados de exemplo:</p>
+
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5>Teste 1: Dados Completos (PONTO001)</h5>
+            </div>
+            <div class="card-body">
+                <p>Exemplo com todos os campos preenchidos:</p>
+                <a href="index.html?identificacao=PONTO001&periodo=2024&localidade=Campus%20Reitoria&tipo=V%C3%A9rtice&materializacao=Pino%20de%20Concreto&situacao=Bom%20Estado&sistema_ref_terrestre_geo=SIRGAS%202000&latitude_dec=-25.4524&latitude_m_dp=0.010&longitude_dec=-49.2345&longitude_m_dp=0.010&elipsoide=GRS80&fonte_altitude_geometrica=GNSS&altitude_geometrica_m=920.50&altitude_geometrica_m_dp=0.015&fonte_ond_geoidal=EGM96&ond_geoidal_m=-3.50&ond_geoidal_m_dp=0.020&fonte_altitude_ortometrica=Trigonometria&altitude_ortometrica_m=917.00&altitude_ortometrica_m_dp=0.025&fonte_fator_conversao=C%C3%A1lculo&fator_conversao_m=0.001&fator_conversao_m_dp=0.0005&fonte_altitude_normal=Modelo&altitude_normal_m=917.05&altitude_normal_m_dp=0.025&gravidade_mgal=977650.5&gravidade_mgal_dp=0.1&sistema_ref_terrestre_utm=SIRGAS%202000&utm_e=652345.10&utm_e_dp=0.015&utm_n=7181234.50&utm_n_dp=0.015&utm_fuso=22&utm_meridiano_central=-51&utm_cm=51&utm_k=0.9996&sistema_ref_terrestre_ptl=SIRGAS%202000&ptl_x_m=1000.00&ptl_x_dp_m=0.010&ptl_ori_x_m=650000.00&ptl_y_m=2000.00&ptl_y_dp_m=0.010&ptl_ori_y_m=7180000.00&ptl_z_m=920.50&ptl_z_dp_m=0.015&ptl_lat_ori_dec=-25.45&ptl_long_ori_dec=-49.23&ptl_alt_ori_m=920.00&ptl_descricao_origem=Origem%20do%20Sistema%20Local&foto_detalhe=https://via.placeholder.com/400x300?text=Foto%20Detalhe&foto_geral=https://via.placeholder.com/400x300?text=Foto%20Geral" 
+                   class="btn btn-primary" target="_blank">Abrir Monografia</a>
+                <button class="btn btn-secondary" onclick="copiarURL(this)">Copiar URL</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5>Teste 2: Dados Mínimos (PONTO002)</h5>
+            </div>
+            <div class="card-body">
+                <p>Exemplo com apenas os campos essenciais:</p>
+                <a href="index.html?identificacao=PONTO002&latitude_dec=-25.50&longitude_dec=-49.30" 
+                   class="btn btn-success" target="_blank">Abrir Monografia</a>
+                <button class="btn btn-secondary" onclick="copiarURL(this)">Copiar URL</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5>Teste 3: Campus Palotina (PONTO003)</h5>
+            </div>
+            <div class="card-body">
+                <p>Exemplo com dados de outra localidade:</p>
+                <a href="index.html?identificacao=PONTO003&periodo=2023&localidade=Campus%20Palotina&tipo=Marco&materializacao=Pra%C3%A7a%20P%C3%BAblica&situacao=Regular&sistema_ref_terrestre_geo=SIRGAS%202000&latitude_dec=-24.2874&latitude_m_dp=0.012&longitude_dec=-52.2367&longitude_m_dp=0.012&elipsoide=GRS80&fonte_altitude_geometrica=GNSS&altitude_geometrica_m=450.25&altitude_geometrica_m_dp=0.020&fonte_ond_geoidal=EGM96&ond_geoidal_m=-4.20&ond_geoidal_m_dp=0.025&fonte_altitude_ortometrica=Trigonometria&altitude_ortometrica_m=446.05&altitude_ortometrica_m_dp=0.030&utm_e=632145.30&utm_n=7315234.50&utm_fuso=22&sistema_ref_terrestre_utm=SIRGAS%202000" 
+                   class="btn btn-info" target="_blank">Abrir Monografia</a>
+                <button class="btn btn-secondary" onclick="copiarURL(this)">Copiar URL</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5>Gerar sua própria URL</h5>
+            </div>
+            <div class="card-body">
+                <form id="formURL">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Identificação (obrigatório)</label>
+                            <input type="text" class="form-control" id="identificacao" required placeholder="Ex: PONTO001">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Latitude</label>
+                            <input type="number" class="form-control" id="latitude_dec" placeholder="Ex: -25.4524" step="0.0001">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Longitude</label>
+                            <input type="number" class="form-control" id="longitude_dec" placeholder="Ex: -49.2345" step="0.0001">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Localidade</label>
+                            <input type="text" class="form-control" id="localidade" placeholder="Ex: Campus Reitoria">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Tipo</label>
+                            <input type="text" class="form-control" id="tipo" placeholder="Ex: Vértice">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Período</label>
+                            <input type="text" class="form-control" id="periodo" placeholder="Ex: 2024">
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="gerarURL()">Gerar URL</button>
+                </form>
+                <div id="urlGerada" style="margin-top: 15px; display: none;">
+                    <label>URL Gerada:</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="urlFinal" readonly>
+                        <button class="btn btn-outline-secondary" type="button" onclick="copiarURLGerada()">Copiar</button>
+                        <a class="btn btn-outline-primary" id="linkAbrir" href="#" target="_blank">Abrir</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5>Instruções</h5>
+            </div>
+            <div class="card-body">
+                <ol>
+                    <li>Clique em qualquer botão para testar a página de monografia</li>
+                    <li>Será exibido um CAPTCHA que você precisa validar</li>
+                    <li>Após validar, a monografia será exibida com os dados</li>
+                    <li>Use o botão "Imprimir / Gerar PDF" para exportar</li>
+                    <li>Para integrar com ArcGIS Online, copie a URL e configure no pop-up</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copiarURL(btn) {
+            const url = btn.parentElement.querySelector('a').href;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('URL copiada para a área de transferência!');
+            });
+        }
+
+        function gerarURL() {
+            const identificacao = document.getElementById('identificacao').value;
+            
+            if (!identificacao) {
+                alert('Identificação é obrigatória!');
+                return;
+            }
+
+            let url = 'index.html?';
+            const campos = ['identificacao', 'latitude_dec', 'longitude_dec', 'localidade', 'tipo', 'periodo'];
+            
+            campos.forEach(campo => {
+                const valor = document.getElementById(campo).value;
+                if (valor) {
+                    url += `${campo}=${encodeURIComponent(valor)}&`;
+                }
+            });
+
+            url = url.slice(0, -1); // Remove último &
+
+            document.getElementById('urlFinal').value = url;
+            document.getElementById('linkAbrir').href = url;
+            document.getElementById('urlGerada').style.display = 'block';
+        }
+
+        function copiarURLGerada() {
+            const url = document.getElementById('urlFinal').value;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('URL copiada para a área de transferência!');
+            });
+        }
+    </script>
+</body>
+</html>
