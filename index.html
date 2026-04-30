@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Monografia da Rede Topográfica da UFPR">
+    <link rel="icon" href="img/logo.png">
+    <title>Monografia - Rede Topográfica UFPR</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        /* ===== HEADER ===== */
+        header {
+            background: white;
+            padding: 6px 10px;
+            border-bottom: 2px solid #4157a3;
+            margin-bottom: 8px;
+        }
+        
+        .header-layout {
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 120px 88px 1fr 90px 90px;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-ufpr {
+            width: 108px;
+            height: auto;
+        }
+
+        .logo-cepag {
+            width: 80px;
+            height: auto;
+        }
+
+        .header-text {
+            text-align: center;
+        }
+        
+        .header-text p {
+            font-size: 10.2px;
+            line-height: 1.18;
+            margin: 0;
+            font-weight: 500;
+        }
+        
+        .header-qr {
+            display: grid;
+            justify-items: center;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .header-qr small {
+            color: #4157a3;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        #qrCode {
+            display: flex;
+            justify-content: center;
+        }
+        
+        #qrCode canvas {
+            border: 1px solid #ccd3ea;
+            padding: 4px;
+            background: #fff;
+        }
+
+        .header-right img {
+            width: 86px;
+            height: auto;
+        }
+        
+        /* ===== MAIN CONTENT ===== */
+        main {
+            width: 100%;
+            max-width: none;
+            margin: 0 auto;
+            padding: 8px 10px;
+        }
+        
+        /* ===== SEÇÕES ===== */
+        .secao {
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .secao-titulo {
+            background-color: #4157a3;
+            color: white;
+            padding: 8px 12px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        
+        .secao-conteudo {
+            padding: 0;
+        }
+        
+        /* ===== TABELAS ===== */
+        .tabela-grid {
+            display: grid;
+            gap: 0;
+        }
+        
+        .linha {
+            display: grid;
+            border-bottom: 1px solid #dee2e6;
+            min-height: 36px;
+        }
+        
+        .linha.branca {
+            background-color: #ffffff;
+        }
+        
+        .linha.cinza {
+            background-color: #f2f2f2;
+        }
+
+        .grid-2col .linha {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        
+        .celula {
+            display: flex;
+            align-items: center;
+            padding: 6px 8px;
+            border-right: 1px solid #dee2e6;
+            font-size: 11px;
+        }
+        
+        .celula:last-child {
+            border-right: none;
+        }
+        
+        .label-cell {
+            font-weight: 600;
+            color: #4157a3;
+            white-space: nowrap;
+        }
+        
+        .value-cell {
+            background: transparent;
+        }
+
+        .center-cell {
+            justify-content: center;
+            font-weight: 600;
+            color: #4157a3;
+        }
+
+        .value-cell input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 11px;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .value-cell input:focus {
+            outline: none;
+            box-shadow: none;
+        }
+        
+        /* Grade 4 colunas */
+        .grid-4col .linha {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        
+        /* Grade 6 colunas */
+        .grid-6col .linha {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+        
+        /* ===== FOTOS ===== */
+        .fotos-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+        
+        .foto-item {
+            padding: 15px;
+            text-align: center;
+            border-right: 1px solid #dee2e6;
+        }
+        
+        .foto-item:last-child {
+            border-right: none;
+        }
+        
+        .foto-item label {
+            font-weight: 600;
+            color: #4157a3;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 11px;
+        }
+        
+        .foto-item img {
+            max-width: 100%;
+            max-height: 250px;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+        }
+        
+        .sem-imagem {
+            background: #f0f0f0;
+            padding: 30px;
+            color: #999;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* ===== BOTÕES ===== */
+        .botoes-acao {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .btn-imprimir {
+            background-color: #4157a3;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .btn-imprimir:hover {
+            background-color: #2d3f7f;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .versao {
+            color: #999;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+        .mensagem-erro {
+            background: #fff3cd;
+            border: 1px solid #ffe69c;
+            color: #664d03;
+            border-radius: 6px;
+            padding: 12px 14px;
+            margin: 10px 0;
+            font-size: 12px;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: #4157a3;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 11px;
+            margin-top: 20px;
+            border-top: 2px solid #4157a3;
+        }
+        
+        footer p {
+            margin: 3px 0;
+        }
+        
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer-icon {
+            margin-right: 5px;
+        }
+        
+        /* ===== IMPRESSÃO ===== */
+        @page {
+            size: A4 portrait;
+            margin: 4mm;
+        }
+
+        @media print {
+            html,
+            body {
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                background: #fff;
+                font-size: 9.6px;
+                line-height: 1.08;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            body[data-print-preset="compacto"] {
+                font-size: 9.3px;
+                line-height: 1.05;
+            }
+
+            body[data-print-preset="legivel"] {
+                font-size: 10.1px;
+                line-height: 1.1;
+            }
+
+            .botoes-acao {
+                display: none;
+            }
+
+            header {
+                margin-bottom: 3px;
+                padding: 3px 5px;
+                border-bottom-width: 1px;
+            }
+
+            .header-layout {
+                grid-template-columns: 92px 72px 1fr 70px 78px;
+                gap: 4px;
+            }
+
+            .header-logo,
+            .header-qr,
+            .header-right {
+                display: none !important;
+            }
+
+            .header-layout {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .header-text {
+                width: 100%;
+            }
+
+            .logo-ufpr {
+                width: 64px;
+            }
+
+            .logo-cepag {
+                width: 48px;
+            }
+
+            .header-right img {
+                width: 52px;
+            }
+
+            .header-logo img,
+            .header-right img {
+                max-height: 24px;
+                width: auto;
+                object-fit: contain;
+            }
+
+            .header-text p {
+                font-size: 7.7px;
+                line-height: 1.02;
+            }
+
+            body[data-print-preset="legivel"] .header-text p {
+                font-size: 8.2px;
+                line-height: 1.05;
+            }
+
+            #qrCode canvas {
+                width: 34px !important;
+                height: 34px !important;
+                padding: 1px;
+            }
+
+            .header-qr small {
+                font-size: 6.8px;
+            }
+
+            main {
+                padding: 0;
+            }
+
+            .secao {
+                box-shadow: none;
+                border: 1px solid #d9dfef;
+                margin-bottom: 2px;
+                border-radius: 2px;
+            }
+
+            .secao-titulo {
+                padding: 2px 6px;
+                font-size: 8.6px;
+                line-height: 1.05;
+            }
+
+            body[data-print-preset="legivel"] .secao-titulo {
+                padding: 3px 6px;
+                font-size: 9.2px;
+            }
+
+            .linha {
+                min-height: 16px;
+            }
+
+            /* Mantem o layout original da secao geodesica na impressao */
+            .grid-6col .linha {
+                grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+                border-bottom: 1px solid #cfd5e4 !important;
+            }
+
+            .celula {
+                padding: 1px 3px;
+                font-size: 7.9px;
+                line-height: 1.02;
+            }
+
+            body[data-print-preset="legivel"] .celula {
+                padding: 2px 3px;
+                font-size: 8.6px;
+                line-height: 1.05;
+            }
+
+            .value-cell input {
+                font-size: 7.9px;
+            }
+
+            body[data-print-preset="legivel"] .value-cell input {
+                font-size: 8.6px;
+            }
+
+            .foto-item {
+                padding: 2px;
+            }
+
+            .foto-item label {
+                margin-bottom: 2px;
+                font-size: 7.6px;
+            }
+
+            .foto-item img,
+            .sem-imagem {
+                max-height: 54px;
+                min-height: 54px;
+            }
+
+            body[data-print-preset="legivel"] .foto-item img,
+            body[data-print-preset="legivel"] .sem-imagem {
+                max-height: 72px;
+                min-height: 72px;
+            }
+
+            footer {
+                display: none;
+            }
+        }
+        
+        /* ===== RESPONSIVO ===== */
+        @media screen and (max-width: 768px) {
+            .header-layout {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .header-text {
+                grid-column: 1 / 3;
+            }
+
+            .logo-ufpr,
+            .logo-cepag,
+            .header-right img {
+                width: 78px;
+            }
+
+            .header-text p {
+                font-size: 9.6px;
+            }
+            
+            .grid-4col .linha {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .grid-6col .linha {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .fotos-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .foto-item {
+                border-right: none;
+                border-bottom: 1px solid #dee2e6;
+            }
+            
+            .foto-item:last-child {
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-layout">
+            <div class="header-logo">
+                <img class="logo-ufpr" src="img/Ufpr.png" alt="Logo UFPR">
+            </div>
+            <div class="header-logo">
+                <img class="logo-cepag" src="img/Cepag.png" alt="Logo CEPAG">
+            </div>
+            <div class="header-text">
+                <p>
+                    MINISTERIO DA EDUCACAO<br>
+                    UNIVERSIDADE FEDERAL DO PARANA<br>
+                    SETOR DE CIENCIAS DA TERRA<br>
+                    CENTRO DE PESQUISAS APLICADAS EM GEOINFORMACAO<br>
+                    <b>MONOGRAFIA DA REDE TOPOGRAFICA DA UFPR</b>
+                </p>
+            </div>
+            <div class="header-qr">
+                <div id="qrCode"></div>
+                <small>Localizacao</small>
+            </div>
+            <div class="header-right">
+                <img src="img/UCM.png" alt="Logo UCM">
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main id="mainContent">
+        <div id="conteudo"></div>
+    </main>
+
+    <script>
+        let dados = {};
+
+        function obterParametrosURL() {
+            const params = new URLSearchParams(window.location.search);
+            const dados = {};
+            params.forEach((value, key) => {
+                dados[key] = value;
+            });
+            return dados;
+        }
+
+        function formatarValor(valor) {
+            return valor && valor !== 'undefined' ? valor : 'N/D';
+        }
+
+        function gerarQRCode(url) {
+            const qrCodeDiv = document.getElementById('qrCode');
+            qrCodeDiv.innerHTML = '';
+            new QRCode(qrCodeDiv, {
+                text: url,
+                width: 90,
+                height: 90,
+                colorDark: '#000000',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+
+        function exibirMonografia() {
+            if (!dados.identificacao) {
+                document.getElementById('conteudo').innerHTML = '<div class="mensagem-erro">Erro: Identificacao nao fornecida.</div>';
+                return;
+            }
+
+            const urlMaps = `https://www.google.com/maps/place/${dados.latitude_dec},${dados.longitude_dec}`;
+            gerarQRCode(urlMaps);
+
+            let html = `
+                <!-- INFORMAÇÕES GERAIS -->
+                <div class="secao">
+                    <div class="secao-titulo">Informações Gerais:</div>
+                    <div class="secao-conteudo">
+                        <div class="tabela-grid grid-2col">
+                            <div class="linha branca">
+                                <div class="celula label-cell">Identificacao:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.identificacao)}"></div>
+                            </div>
+                            <div class="linha cinza">
+                                <div class="celula label-cell">Localidade:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.localidade)}"></div>
+                            </div>
+                            <div class="linha branca">
+                                <div class="celula label-cell">Tipo:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.tipo)}"></div>
+                            </div>
+                            <div class="linha cinza">
+                                <div class="celula label-cell">Periodo:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.periodo)}"></div>
+                            </div>
+                            <div class="linha branca">
+                                <div class="celula label-cell">Materializacao:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.materializacao)}"></div>
+                            </div>
+                            <div class="linha cinza">
+                                <div class="celula label-cell">Situacao:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.situacao)}"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COORDENADAS GEODÉSICAS -->
+                <div class="secao">
+                    <div class="secao-titulo">Coordenadas Geodésicas Espaciais:</div>
+                    <div class="secao-conteudo">
+                        <div class="tabela-grid grid-6col">
+                            <div class="linha branca">
+                                <div class="celula label-cell">Sist. Ref. Terrestre:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.sistema_ref_terrestre_geo)}"></div>
+                                <div class="celula label-cell">Latitude(phi):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.latitude_dec)}"></div>
+                                <div class="celula center-cell">+-</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.latitude_m_dp)}"></div>
+                            </div>
+                            <div class="linha cinza">
+                                <div class="celula label-cell">Elipsoide:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.elipsoide)}"></div>
+                                <div class="celula label-cell">Longitude(lambda):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.longitude_dec)}"></div>
+                                <div class="celula center-cell">+-</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.longitude_m_dp)}"></div>
+                            </div>
+                            <div class="linha branca">
+                                <div class="celula label-cell">Altitude elipsoidal via:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.fonte_altitude_geometrica)}"></div>
+                                <div class="celula label-cell">h +- sigma_h (m):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.altitude_geometrica_m)}"></div>
+                                <div class="celula center-cell">+-</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.altitude_geometrica_m_dp)}"></div>
+                            </div>
+                            <div class="linha cinza">
+                                <div class="celula label-cell">Ondulacao geoidal via:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.fonte_ond_geoidal)}"></div>
+                                <div class="celula label-cell">N +- sigma_N (m):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.ond_geoidal_m)}"></div>
+                                <div class="celula center-cell">+-</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.ond_geoidal_m_dp)}"></div>
+                            </div>
+                            <div class="linha branca">
+                                <div class="celula label-cell">Altitude ortometrica via:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.fonte_altitude_ortometrica)}"></div>
+                                <div class="celula label-cell">H +- sigma_H (m):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.altitude_ortometrica_m)}"></div>
+                                <div class="celula center-cell">+-</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.altitude_ortometrica_m_dp)}"></div>
+                            </div>
+                            <div class="linha cinza">
+                                <div class="celula label-cell">Fator de conversao via:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.fonte_fator_conversao)}"></div>
+                                <div class="celula label-cell">eta +- sigma_eta (m):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.fator_conversao_m)}"></div>
+                                <div class="celula center-cell">+-</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.fator_conversao_m_dp)}"></div>
+                            </div>
+                            <div class="linha branca">
+                                <div class="celula label-cell">Altitude normal via:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.fonte_altitude_normal)}"></div>
+                                <div class="celula label-cell">H_N +- sigma_HN (m):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.altitude_normal_m)}"></div>
+                                <div class="celula center-cell">+-</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.altitude_normal_m_dp)}"></div>
+                            </div>
+                            <div class="linha cinza">
+                                <div class="celula label-cell">Gravidade via:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="N/D"></div>
+                                <div class="celula label-cell">G +- sigma_G (mGal):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.gravidade_mgal)}"></div>
+                                <div class="celula center-cell">+-</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.gravidade_mgal_dp)}"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COORDENADAS UTM -->
+                <div class="secao">
+                    <div class="secao-titulo">Coordenadas no Sistema Universal Transversa de Mercator (UTM):</div>
+                    <div class="secao-conteudo">
+                        <div class="tabela-grid grid-2col">
+                            <div class="linha branca">
+                                <div class="celula label-cell">Sist. Ref. Terrestre:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.sistema_ref_terrestre_utm)}"></div>
+                            </div>
+                            <div class="linha cinza">
+                                <div class="celula label-cell">E +- sigma_E (m):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.utm_e)}"></div>
+                            </div>
+                            <div class="linha branca">
+                                <div class="celula label-cell">Fuso:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.utm_fuso)}"></div>
+                            </div>
+                            <div class="linha cinza">
+                                <div class="celula label-cell">N +- sigma_N (m):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.utm_n)}"></div>
+                            </div>
+                            <div class="linha branca">
+                                <div class="celula label-cell">Meridiano Central (graus):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.utm_meridiano_central)}"></div>
+                            </div>
+                            <div class="linha cinza">
+                                <div class="celula label-cell">CM:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.utm_cm)}"></div>
+                            </div>
+                            <div class="linha branca">
+                                <div class="celula label-cell">K:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.utm_k)}"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COORDENADAS PTL -->
+                <div class="secao">
+                    <div class="secao-titulo">Coordenadas no Plano Topográfico Local (PTL):</div>
+                    <div class="secao-conteudo">
+                        <div class="tabela-grid grid-2col">
+                            <div class="linha branca">
+                                <div class="celula label-cell">Sist. Ref. Terrestre:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.sistema_ref_terrestre_ptl)}"></div>
+                            </div>
+                            <div class="linha cinza">
+                                <div class="celula label-cell">X +- sigma_X (m):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.ptl_x_m)}"></div>
+                            </div>
+                            <div class="linha branca">
+                                <div class="celula label-cell">X origem (m):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.ptl_ori_x_m)}"></div>
+                            </div>
+                            <div class="linha cinza">
+                                <div class="celula label-cell">Y +- sigma_Y (m):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.ptl_y_m)}"></div>
+                            </div>
+                            <div class="linha branca">
+                                <div class="celula label-cell">Y origem (m):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.ptl_ori_y_m)}"></div>
+                            </div>
+                            <div class="linha cinza">
+                                <div class="celula label-cell">Z +- sigma_Z (m):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.ptl_z_m)}"></div>
+                            </div>
+                            <div class="linha branca">
+                                <div class="celula label-cell">Latitude origem (phi):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.ptl_lat_ori_dec)}"></div>
+                            </div>
+                            <div class="linha cinza">
+                                <div class="celula label-cell">Longitude origem (lambda):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.ptl_long_ori_dec)}"></div>
+                            </div>
+                            <div class="linha branca">
+                                <div class="celula label-cell">Altitude origem H (m):</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.ptl_alt_ori_m)}"></div>
+                            </div>
+                            <div class="linha cinza">
+                                <div class="celula label-cell">Descricao origem:</div>
+                                <div class="celula value-cell"><input type="text" readonly value="${formatarValor(dados.ptl_descricao_origem)}"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FOTOS -->
+                <div class="secao">
+                    <div class="secao-titulo">Fotos:</div>
+                    <div class="fotos-container">
+                        <div class="foto-item branca">
+                            <label>Foto em Detalhe:</label>
+                            ${dados.foto_detalhe ? `<img src="${dados.foto_detalhe}" alt="Foto em Detalhe">` : '<div class="sem-imagem">Imagem não disponível</div>'}
+                        </div>
+                        <div class="foto-item">
+                            <label>Foto Geral:</label>
+                            ${dados.foto_geral ? `<img src="${dados.foto_geral}" alt="Foto Geral">` : '<div class="sem-imagem">Imagem não disponível</div>'}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTÕES DE AÇÃO -->
+                <div class="botoes-acao">
+                    <button class="btn-imprimir" onclick="imprimirComPreset('compacto')">
+                        <i class="fas fa-print"></i> Imprimir 1 Pagina
+                    </button>
+                    <button class="btn-imprimir" onclick="imprimirComPreset('legivel')" style="margin-left:8px; background-color:#2d3f7f;">
+                        <i class="fas fa-print"></i> Imprimir Legivel
+                    </button>
+                    <div class="versao">Versão 2.0.0 (HTML - 2026)</div>
+                </div>
+            `;
+
+            document.getElementById('conteudo').innerHTML = html;
+        }
+
+        function imprimirComPreset(preset) {
+            document.body.setAttribute('data-print-preset', preset);
+            window.print();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            dados = obterParametrosURL();
+            document.body.setAttribute('data-print-preset', 'compacto');
+            exibirMonografia();
+        });
+    </script>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Desenvolvido pela Equipe do CEPAG - Sala CT17 - Edifício Camil Gemael</p>
+        <div>
+            <a href="mailto:cepag@ufpr.br"><i class="fas fa-envelope footer-icon"></i>cepag@ufpr.br</a>
+            <a href="tel:+554133613498"><i class="fas fa-phone footer-icon"></i>55 (41) 3361-3498</a>
+            <a href="https://www.facebook.com/cepagufpr/" target="_blank"><i class="fab fa-facebook footer-icon"></i></a>
+            <a href="https://www.instagram.com/cepag_ufpr" target="_blank"><i class="fab fa-instagram footer-icon"></i></a>
+        </div>
+    </footer>
+</body>
+</html>
